@@ -1,0 +1,293 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Barlow:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+/* ===========================================================================
+   Keel Drift Agent — glassmorphism control room
+   Tailwind v4 inline theme tokens — mirrored from frontend design system
+   =========================================================================== */
+
+@theme {
+  --color-bg: #08050b;
+  --color-panel: rgba(22, 14, 28, 0.62);
+  --color-panel-2: rgba(34, 22, 42, 0.55);
+  --color-border: rgba(255, 255, 255, 0.09);
+  --color-border-strong: rgba(255, 255, 255, 0.16);
+  --color-fg: #f3eef8;
+  --color-muted: #b9aecb;
+  --color-faint: #8a7d9e;
+
+  --color-brand: #b15cff;
+  --color-brand-2: #ff4d8d;
+  --color-brand-dim: rgba(177, 92, 255, 0.18);
+
+  --color-pass: #34d399;
+  --color-fail: #ff5d6c;
+  --color-warn: #fbbf24;
+
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", "Fira Code", Menlo,
+    Consolas, monospace;
+  --font-heading: "Instrument Serif", serif;
+  --font-body: "Barlow", sans-serif;
+
+  --radius: 9999px;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  color: var(--color-fg);
+  font-family: var(--font-body);
+  /* Use pure black to match old_ro's shader background contrast exactly */
+  background-color: #000;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ---- panels (light-weight "glass") ---------------------------------------- */
+.glass {
+  background: rgba(18, 12, 24, 0.82);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 28px -18px rgba(0, 0, 0, 0.7);
+}
+
+.glass-2 {
+  background: rgba(26, 18, 34, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* ---- liquid glass --------------------------------------------------------- */
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.01);
+  background-blend-mode: luminosity;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: none;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.liquid-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.4px;
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.45) 0%,
+      rgba(255, 255, 255, 0.15) 20%,
+      rgba(255, 255, 255, 0) 40%,
+      rgba(255, 255, 255, 0) 60%,
+      rgba(255, 255, 255, 0.15) 80%,
+      rgba(255, 255, 255, 0.45) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.liquid-glass-strong {
+  background: rgba(255, 255, 255, 0.01);
+  background-blend-mode: luminosity;
+  backdrop-filter: blur(50px);
+  -webkit-backdrop-filter: blur(50px);
+  border: none;
+  box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.05),
+    inset 0 1px 1px rgba(255, 255, 255, 0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+.liquid-glass-strong::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.4px;
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.5) 0%,
+      rgba(255, 255, 255, 0.2) 20%,
+      rgba(255, 255, 255, 0) 40%,
+      rgba(255, 255, 255, 0) 60%,
+      rgba(255, 255, 255, 0.2) 80%,
+      rgba(255, 255, 255, 0.5) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ---- brand utilities ------------------------------------------------------ */
+.brand-text {
+  background: linear-gradient(90deg, #c77dff, #ff5d9e);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glow-brand {
+  box-shadow: 0 0 24px -4px rgba(177, 92, 255, 0.55);
+}
+
+.glow-fail {
+  box-shadow: 0 0 24px -6px rgba(255, 93, 108, 0.55);
+}
+
+/* ---- status dot ----------------------------------------------------------- */
+.dot {
+  height: 0.5rem;
+  width: 0.5rem;
+  border-radius: 9999px;
+  flex: none;
+}
+
+/* ---- scrollbars ----------------------------------------------------------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-strong) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---- animated backdrop blobs --------------------------------------------- */
+.blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  opacity: 0.45;
+  will-change: transform;
+}
+
+.blob-a {
+  width: 52vw;
+  height: 52vw;
+  left: -12vw;
+  top: -14vw;
+  background: radial-gradient(circle, rgba(177, 92, 255, 0.55), transparent 68%);
+  animation: drift-a 30s ease-in-out infinite;
+}
+
+.blob-b {
+  width: 46vw;
+  height: 46vw;
+  right: -10vw;
+  top: 8vh;
+  background: radial-gradient(circle, rgba(255, 77, 141, 0.5), transparent 68%);
+  animation: drift-b 36s ease-in-out infinite;
+}
+
+.blob-c {
+  width: 44vw;
+  height: 44vw;
+  left: 18vw;
+  bottom: -18vw;
+  background: radial-gradient(circle, rgba(120, 40, 180, 0.5), transparent 70%);
+  animation: drift-c 42s ease-in-out infinite;
+}
+
+@keyframes drift-a {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(7vw, 5vh, 0);
+  }
+}
+
+@keyframes drift-b {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(-6vw, 7vh, 0);
+  }
+}
+
+@keyframes drift-c {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(5vw, -6vh, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob {
+    animation: none;
+  }
+}
+
+/* ---- keyframe animations -------------------------------------------------- */
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(177, 92, 255, 0.55);
+  }
+
+  70% {
+    box-shadow: 0 0 0 9px rgba(177, 92, 255, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(177, 92, 255, 0);
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 1.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes dot-pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.45;
+    transform: scale(0.75);
+  }
+}
+
+.animate-dot {
+  animation: dot-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+.animate-dash {
+  stroke-dasharray: 4 4;
+  animation: dash 0.7s linear infinite;
+}

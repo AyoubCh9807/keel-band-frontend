@@ -1,0 +1,6 @@
+{
+  "name": "KEEL Drift Agent",
+  "description": "Multi-agent alignment layer that detects reasoning-layer drift and secures LLM output pipeline via a thirteen-specialist guardrail harness.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
